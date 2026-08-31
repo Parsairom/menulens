@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MenuStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model Restaurant {
+  id        String   @id @default(cuid())
+  userId    String?
+  name      String
+  slug      String   @unique
+  logoUrl   String?
+  accentHex String   @default("#a78bfa")
+  editToken String   @unique
+  createdAt DateTime @default(now())
+  menus     Menu[]
+
+  @@index([userId])
+}
+
+model Menu {
+  id           String     @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  title        String     @default("Menu")
+  status       MenuStatus @default(DRAFT)
+  theme        String     @default("cinematic-dark")
+  sourceFiles  Json
+  languages    String[]   @default(["de"])
+  viewCount    Int        @default(0)
+  qrScanCount  Int        @default(0)
+  categories   Category[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Category {
+  id       String     @id @default(cuid())
+  menuId   String
+  menu     Menu       @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  position Int
+  names    Json
+  items    MenuItem[]
+}
+
+model MenuItem {
+  id           String   @id @default(cuid())
+  categoryId   String
+  category     Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  position     Int
+  names        Json
+  descriptions Json
+  priceCents   Int?
+  currency     String   @default("EUR")
+  vatRate      Int      @default(19)
+  tags         String[] @default([])
+  allergens    String[] @default([])
+  needsReview  Boolean  @default(false)
+  isAvailable  Boolean  @default(true)
+}

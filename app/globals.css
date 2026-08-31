@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0a0a0f;
+  --ink-raised: #131318;
+  --mist: #e8e6f0;
+  --mist-dim: #9d9ab0;
+  --accent: #a78bfa;
+  --accent-soft: #a78bfa33;
+  --amber: #f5a524;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-mist: var(--mist);
+  --color-mist-dim: var(--mist-dim);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-amber: var(--amber);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
+}
+
+body {
+  background: var(--ink);
+  color: var(--mist);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
