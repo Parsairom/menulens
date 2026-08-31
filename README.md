@@ -7,7 +7,7 @@ have a laminated paper menu or a blurry PDF from 2019. MenuLens reads the photo
 with AI, lets you clean up anything it got wrong, and spits out a proper mobile
 menu with its own QR code — no manual typing, no spreadsheet wrangling.
 
-**[العربية / فارسی below ⤵](#فارسی)**
+**[فارسی below ⤵](#فارسی)**
 
 ---
 
